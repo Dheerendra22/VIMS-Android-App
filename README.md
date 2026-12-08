@@ -3,6 +3,17 @@
 An Android application built in **Java** with **XML layouts** and **Firebase** for managing students, faculty, subject allotments, lecture attendance, timetables, year promotions, and campus notices.
 
 ---
+## 📥 Download VIMS App
+
+Download and install the latest version of the VIMS Android application.
+
+[**Download VIMS APK**](https://github.com/Dheerendra22/VIMS-Android-App/releases/latest/download/app-debug.apk)
+
+**Installation:**
+1. Download the APK file.
+2. Open the downloaded APK on your Android device.
+3. Allow installation from unknown sources if Android asks.
+4. Install and launch the VIMS app.
 
 ## Tech Stack & Build Configuration
 
