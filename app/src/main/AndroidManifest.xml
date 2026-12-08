@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -35,16 +36,10 @@
             android:name=".PutCode"
             android:exported="false" />
         <activity
-            android:name=".FirestoreHelper"
-            android:exported="false" />
-        <activity
             android:name=".Student_TimeTable"
             android:exported="false" />
         <activity
             android:name=".TimeTable"
-            android:exported="false" />
-        <activity
-            android:name=".LectureTimeValidator"
             android:exported="false" />
         <activity
             android:name=".Teacher_Attendance"
@@ -56,18 +51,9 @@
             android:name=".Subject_List"
             android:exported="false" />
         <activity
-            android:name=".Allotment_Adapter"
-            android:exported="false" />
-        <activity
             android:name=".Sub_Allot"
             android:exported="false"
             android:theme="@style/Theme.Search" />
-        <activity
-            android:name=".Student_Adapter"
-            android:exported="false" />
-        <activity
-            android:name=".Data_Model"
-            android:exported="false" />
         <activity
             android:name=".Filter_Student"
             android:exported="false" />
@@ -80,13 +66,7 @@
             android:exported="false"
             android:theme="@style/Theme.Search" />
         <activity
-            android:name=".Profile_Image_Handler"
-            android:exported="false" />
-        <activity
             android:name=".Student_Dash"
-            android:exported="false" />
-        <activity
-            android:name=".Progress_Dialog"
             android:exported="false" />
         <activity
             android:name=".Faculty_Register"

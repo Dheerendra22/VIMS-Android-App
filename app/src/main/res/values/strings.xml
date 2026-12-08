@@ -2,4 +2,53 @@
     <string name="app_name">VIMS</string>
     <string name="vims">VIMS</string>
     <string name="todo">TODO</string>
+
+    <!-- Login Screen -->
+    <string name="login_welcome_title">Welcome Back</string>
+    <string name="login_college_subtitle">Vindhya Group of Institutions</string>
+    <string name="login_title">Login</string>
+    <string name="login_subtitle">Sign in with your registered email and password</string>
+    <string name="login_email_hint">Email Address</string>
+    <string name="login_password_hint">Password</string>
+    <string name="login_button_text">LOGIN</string>
+    <string name="college_address">KARHI ROAD, AMOUDHA SATNA, MP - 485001</string>
+    <string name="college_email">contactsatna@vitsdpr.ac.in</string>
+    <string name="college_website">www.vits.com</string>
+
+    <!-- Splash Screen -->
+    <string name="splash_logo_desc">VIMS College Emblem</string>
+    <string name="splash_tagline">Campus Management Portal</string>
+
+    <!-- Admin Dashboard -->
+    <string name="profile_image_desc">Profile Picture</string>
+    <string name="logout_desc">Logout</string>
+    <string name="default_greeting">Good Morning</string>
+    <string name="section_people_management">People Management</string>
+    <string name="section_academics_attendance">Academics &amp; Attendance</string>
+    <string name="section_admin_notices">Administration &amp; Notices</string>
+
+    <string name="admin_add_student">Add Student</string>
+    <string name="admin_add_student_sub">Register new student</string>
+    <string name="admin_edit_student">Edit Student</string>
+    <string name="admin_edit_student_sub">Update or remove</string>
+    <string name="admin_add_faculty">Add Faculty</string>
+    <string name="admin_add_faculty_sub">Register staff member</string>
+    <string name="admin_edit_faculty">Edit Faculty</string>
+    <string name="admin_edit_faculty_sub">Update or remove</string>
+    <string name="admin_subject_allot">Subject Allot</string>
+    <string name="admin_subject_allot_sub">Assign teaching subjects</string>
+    <string name="admin_attend_lecture">Attend Lecture</string>
+    <string name="admin_attend_lecture_sub">Log held lectures</string>
+    <string name="admin_attendance">Attendance</string>
+    <string name="admin_attendance_sub">Mark class attendance</string>
+    <string name="admin_timetable">Time Table</string>
+    <string name="admin_timetable_sub">Upload class schedule</string>
+    <string name="admin_put_code">Put Code</string>
+    <string name="admin_put_code_sub">Set session PIN</string>
+    <string name="admin_promote">Promote</string>
+    <string name="admin_promote_sub">Advance student year</string>
+    <string name="admin_notice">Post Notice</string>
+    <string name="admin_notice_sub">Publish announcement</string>
+    <string name="admin_delete_notice">Delete Notice</string>
+    <string name="admin_delete_notice_sub">Manage active notices</string>
 </resources>

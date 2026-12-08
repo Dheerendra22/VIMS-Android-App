@@ -113,7 +113,26 @@ public class Admin_Dashboard extends AppCompatActivity {
             notice.setOnClickListener(v -> startActivity(new Intent(getApplicationContext(), UploadNotice.class)));
             deleteNotice.setOnClickListener(v -> startActivity(new Intent(getApplicationContext(), DeleteNotice.class)));
 
+            bindCardClick(R.id.cardAddStudent, addStudent);
+            bindCardClick(R.id.cardEditStudent, updateStudent);
+            bindCardClick(R.id.cardAddFaculty, addFaculty);
+            bindCardClick(R.id.cardEditFaculty, updateFaculty);
+            bindCardClick(R.id.cardSubAllot, subjAllotment);
+            bindCardClick(R.id.cardAttendLecture, percent);
+            bindCardClick(R.id.cardAttendance, attendance);
+            bindCardClick(R.id.cardTimeTable, timeTable);
+            bindCardClick(R.id.cardPutCode, code);
+            bindCardClick(R.id.cardPromote, promotion);
+            bindCardClick(R.id.cardUploadNotice, notice);
+            bindCardClick(R.id.cardDeleteNotice, deleteNotice);
 
+    }
+
+    private void bindCardClick(int cardId, ImageView target) {
+        android.view.View card = findViewById(cardId);
+        if (card != null && target != null) {
+            card.setOnClickListener(v -> target.performClick());
+        }
     }
 
     // Method to set up the layout

@@ -4,365 +4,790 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/menu_background">
+    android:background="#F3F2FA"
+    tools:context=".Admin_Dashboard">
 
-
-
-    <LinearLayout
-        android:layout_width="match_parent"
+    <!-- Responsive Curved Gradient Header -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/headerContainer"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        tools:ignore="MissingConstraints">
+        android:background="@drawable/dashboard_header_bg"
+        android:paddingStart="20dp"
+        android:paddingTop="28dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/imgProfile"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:contentDescription="@string/profile_image_desc"
+            android:src="@drawable/baseline_user"
+            app:civ_border_color="#FFFFFF"
+            app:civ_border_width="2dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_140sdp"
-            android:background="@drawable/menu_background"
-            app:layout_constraintTop_toTopOf="parent">
+        <ImageView
+            android:id="@+id/logout"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/header_icon_bg"
+            android:contentDescription="@string/logout_desc"
+            android:padding="9dp"
+            android:src="@drawable/log_out"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-
-            <ImageView
-                android:id="@+id/logout"
-                android:layout_width="39dp"
-                android:layout_height="36dp"
-                android:layout_margin="@dimen/_5sdp"
-                android:src="@drawable/log_out"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.981"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.106" />
-
-            <de.hdodenhof.circleimageview.CircleImageView
-                android:id="@+id/imgProfile"
-                android:layout_width="@dimen/_80sdp"
-                android:layout_height="@dimen/_80sdp"
-                android:contentDescription="TODO"
-                android:src="@drawable/baseline_user"
-                app:civ_border_color="#FF000000"
-                app:civ_border_width="2dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.052"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.333"
-                tools:ignore="ContentDescription,HardcodedText,ImageContrastCheck" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="12dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="@id/imgProfile"
+            app:layout_constraintEnd_toStartOf="@id/logout"
+            app:layout_constraintStart_toEndOf="@id/imgProfile"
+            app:layout_constraintTop_toTopOf="@id/imgProfile">
 
             <TextView
                 android:id="@+id/txtGreet"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Good Morning"
-                android:textColor="#ffffff"
-                android:textSize="@dimen/_20ssp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.166"
-                app:layout_constraintStart_toEndOf="@+id/imgProfile"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.326" />
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/default_greeting"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/txtName"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="K.P.Tripathi"
-                android:textColor="#BA68C8"
-                android:textSize="@dimen/_12ssp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.142"
-                app:layout_constraintStart_toEndOf="@+id/imgProfile"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.583"
-                tools:ignore="MissingConstraints" />
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#EFE6F7"
+                android:textSize="14sp"
+                tools:text="K.P. Tripathi" />
 
             <TextView
                 android:id="@+id/txtRole"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Role"
-                android:textColor="#fedd06"
-                android:textSize="@dimen/_15ssp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/role_badge_bg"
+                android:paddingStart="12dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="3dp"
+                android:textColor="#FEDD06"
+                android:textSize="12sp"
                 android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="parent"
+                tools:text="Admin" />
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Scrollable Responsive Dashboard Grid -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="ifContentScrolls"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/headerContainer">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="16dp"
+            android:paddingTop="18dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="24dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.14"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.897"
-                tools:ignore="MissingConstraints" />
+                app:layout_constraintWidth_max="600dp">
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                <!-- Section 1: People Management -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginBottom="10dp"
+                    android:letterSpacing="0.04"
+                    android:text="@string/section_people_management"
+                    android:textColor="#4A3F5C"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_600sdp"
-            android:background="@drawable/botom_background"
-            android:orientation="vertical">
-
-
-            <androidx.core.widget.NestedScrollView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent">
-
-
+                <!-- Row 1: Add Student | Edit Student -->
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-
-                    android:layout_margin="@dimen/_19sdp"
-                    android:background="@drawable/banner_background"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
                     android:orientation="horizontal">
 
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardAddStudent"
+                        android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:layout_marginStart="@dimen/_36sdp"
-                        android:layout_marginTop="@dimen/_12sdp"
-                        android:layout_marginEnd="@dimen/_7sdp"
-                        android:orientation="vertical">
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="#FFFFFF"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="2dp"
+                        app:rippleColor="#22581F5F"
+                        app:strokeColor="#E8E3F3"
+                        app:strokeWidth="1dp">
 
-
-                        <ImageView
-                            android:id="@+id/imgStudent"
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:src="@drawable/student" />
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="18dp">
 
+                            <ImageView
+                                android:id="@+id/imgStudent"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:background="@drawable/dashboard_icon_bg"
+                                android:contentDescription="@string/admin_add_student"
+                                android:padding="11dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/student" />
 
-                        <TextView
-                            android:id="@+id/textAddStudent"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Add Student"
-                            android:textAlignment="center"
-                            android:textColor="#ffffff"
-                            android:textSize="@dimen/_14ssp"
-                            android:textStyle="bold" />
+                            <TextView
+                                android:id="@+id/textAddStudent"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:gravity="center"
+                                android:text="@string/admin_add_student"
+                                android:textColor="#2C1635"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
 
-                        <ImageView
-                            android:id="@+id/imgFaculty"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_24sdp"
-                            android:src="@drawable/faculity" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
 
-
-                        <TextView
-                            android:id="@+id/textAddfaculity"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Add Faculty"
-                            android:textAlignment="center"
-                            android:textColor="#ffffff"
-                            android:textSize="@dimen/_14ssp"
-                            android:textStyle="bold" />
-
-
-                        <ImageView
-                            android:id="@+id/subAllot"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_24sdp"
-                            android:src="@drawable/subjectalot" />
-
-
-                        <TextView
-                            android:id="@+id/textSubjectAlot"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Subject Allot "
-                            android:textAlignment="center"
-                            android:textColor="#ffffff"
-                            android:textSize="@dimen/_14ssp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:id="@+id/imgAttendance"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_24sdp"
-                            android:contentDescription="TODO"
-                            android:src="@drawable/attendend" />
-
-
-                        <TextView
-                            android:id="@+id/textAttendance"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Attendence"
-                            android:textAlignment="center"
-                            android:textColor="#ffffff"
-                            android:textSize="@dimen/_14ssp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:id="@+id/imgCode"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_24sdp"
-                            android:src="@drawable/notice" />
-
-                        <TextView
-                            android:id="@+id/txtCode"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Put Code"
-                            android:textAlignment="center"
-                            android:textColor="#ffffff"
-                            android:textSize="@dimen/_14ssp"
-                            android:textStyle="bold" />
-                        <ImageView
-                            android:id="@+id/notice"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_24sdp"
-                            android:src="@drawable/notice" />
-
-                        <TextView
-                            android:id="@+id/txtCode2"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="@dimen/_150sdp"
-                            android:text="Notice"
-                            android:textAlignment="center"
-                            android:textColor="#ffffff"
-                            android:textSize="@dimen/_14ssp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardEditStudent"
+                        android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:layout_marginStart="@dimen/_44sdp"
-                        android:layout_marginTop="@dimen/_12sdp"
-                        android:layout_marginEnd="@dimen/_7sdp"
-                        android:orientation="vertical">
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="#FFFFFF"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="2dp"
+                        app:rippleColor="#22581F5F"
+                        app:strokeColor="#E8E3F3"
+                        app:strokeWidth="1dp">
 
-
-                        <ImageView
-                            android:id="@+id/imgUpdateStudent"
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:src="@drawable/updatestudent" />
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="18dp">
 
-                        <TextView
-                            android:id="@+id/textEditStudent"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Edit Student"
-                            android:textAlignment="center"
-                            android:textColor="#ffffff"
-                            android:textSize="@dimen/_14ssp"
-                            android:textStyle="bold" />
+                            <ImageView
+                                android:id="@+id/imgUpdateStudent"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:background="@drawable/dashboard_icon_bg"
+                                android:contentDescription="@string/admin_edit_student"
+                                android:padding="11dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/updatestudent" />
 
+                            <TextView
+                                android:id="@+id/textEditStudent"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:gravity="center"
+                                android:text="@string/admin_edit_student"
+                                android:textColor="#2C1635"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
 
-                        <ImageView
-                            android:id="@+id/imgUpdateFaculty"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_24sdp"
-                            android:src="@drawable/updatefacul" />
-
-                        <TextView
-                            android:id="@+id/textEditFaculity"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Edit Faculty"
-                            android:textAlignment="center"
-                            android:textColor="#ffffff"
-                            android:textSize="@dimen/_14ssp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:id="@+id/percent"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_24sdp"
-                            android:src="@drawable/subjectupdt" />
-
-
-                        <TextView
-                            android:id="@+id/textEditSubject"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Attend"
-                            android:textAlignment="center"
-                            android:textColor="#ffffff"
-                            android:textSize="@dimen/_14ssp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:id="@+id/timeTable"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_24sdp"
-                            android:src="@drawable/callendar" />
-
-                        <TextView
-                            android:id="@+id/textTimeTable"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Time Table"
-                            android:textAlignment="center"
-                            android:textColor="#ffffff"
-                            android:textSize="@dimen/_14ssp"
-                            android:textStyle="bold" />
-
-
-                        <ImageView
-                            android:id="@+id/promote"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_24sdp"
-                            android:src="@drawable/syllabus" />
-
-                        <TextView
-                            android:id="@+id/textView12"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Promote"
-                            android:textAlignment="center"
-                            android:textColor="#ffffff"
-                            android:textSize="@dimen/_14ssp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:id="@+id/delNotice"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_24sdp"
-                            android:src="@drawable/syllabus" />
-
-                        <TextView
-                            android:id="@+id/textVifew12"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="@dimen/_150sdp"
-                            android:text="Delete Notice"
-                            android:textAlignment="center"
-                            android:textColor="#ffffff"
-                            android:textSize="@dimen/_14ssp"
-                            android:textStyle="bold" />
-
-
-                    </LinearLayout>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
 
                 </LinearLayout>
 
-            </androidx.core.widget.NestedScrollView>
-        </LinearLayout>
+                <!-- Row 2: Add Faculty | Edit Faculty -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
 
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardAddFaculty"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="#FFFFFF"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="2dp"
+                        app:rippleColor="#22581F5F"
+                        app:strokeColor="#E8E3F3"
+                        app:strokeWidth="1dp">
 
-    </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="18dp">
 
+                            <ImageView
+                                android:id="@+id/imgFaculty"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:background="@drawable/dashboard_icon_bg"
+                                android:contentDescription="@string/admin_add_faculty"
+                                android:padding="11dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/faculity" />
+
+                            <TextView
+                                android:id="@+id/textAddfaculity"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:gravity="center"
+                                android:text="@string/admin_add_faculty"
+                                android:textColor="#2C1635"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardEditFaculty"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="#FFFFFF"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="2dp"
+                        app:rippleColor="#22581F5F"
+                        app:strokeColor="#E8E3F3"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="18dp">
+
+                            <ImageView
+                                android:id="@+id/imgUpdateFaculty"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:background="@drawable/dashboard_icon_bg"
+                                android:contentDescription="@string/admin_edit_faculty"
+                                android:padding="11dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/updatefacul" />
+
+                            <TextView
+                                android:id="@+id/textEditFaculity"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:gravity="center"
+                                android:text="@string/admin_edit_faculty"
+                                android:textColor="#2C1635"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+                <!-- Section 2: Academics & Attendance -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="10dp"
+                    android:letterSpacing="0.04"
+                    android:text="@string/section_academics_attendance"
+                    android:textColor="#4A3F5C"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <!-- Row 3: Subject Allot | Attend Lecture -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardSubAllot"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="#FFFFFF"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="2dp"
+                        app:rippleColor="#22581F5F"
+                        app:strokeColor="#E8E3F3"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="18dp">
+
+                            <ImageView
+                                android:id="@+id/subAllot"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:background="@drawable/dashboard_icon_bg"
+                                android:contentDescription="@string/admin_subject_allot"
+                                android:padding="11dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/subjectalot" />
+
+                            <TextView
+                                android:id="@+id/textSubjectAlot"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:gravity="center"
+                                android:text="@string/admin_subject_allot"
+                                android:textColor="#2C1635"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardAttendLecture"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="#FFFFFF"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="2dp"
+                        app:rippleColor="#22581F5F"
+                        app:strokeColor="#E8E3F3"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="18dp">
+
+                            <ImageView
+                                android:id="@+id/percent"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:background="@drawable/dashboard_icon_bg"
+                                android:contentDescription="@string/admin_attend_lecture"
+                                android:padding="11dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/subjectupdt" />
+
+                            <TextView
+                                android:id="@+id/textEditSubject"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:gravity="center"
+                                android:text="@string/admin_attend_lecture"
+                                android:textColor="#2C1635"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+                <!-- Row 4: Attendance | Time Table -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardAttendance"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="#FFFFFF"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="2dp"
+                        app:rippleColor="#22581F5F"
+                        app:strokeColor="#E8E3F3"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="18dp">
+
+                            <ImageView
+                                android:id="@+id/imgAttendance"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:background="@drawable/dashboard_icon_bg"
+                                android:contentDescription="@string/admin_attendance"
+                                android:padding="11dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/attendend" />
+
+                            <TextView
+                                android:id="@+id/textAttendance"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:gravity="center"
+                                android:text="@string/admin_attendance"
+                                android:textColor="#2C1635"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardTimeTable"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="#FFFFFF"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="2dp"
+                        app:rippleColor="#22581F5F"
+                        app:strokeColor="#E8E3F3"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="18dp">
+
+                            <ImageView
+                                android:id="@+id/timeTable"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:background="@drawable/dashboard_icon_bg"
+                                android:contentDescription="@string/admin_timetable"
+                                android:padding="11dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/callendar" />
+
+                            <TextView
+                                android:id="@+id/textTimeTable"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:gravity="center"
+                                android:text="@string/admin_timetable"
+                                android:textColor="#2C1635"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+                <!-- Section 3: Administration & Notices -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="10dp"
+                    android:letterSpacing="0.04"
+                    android:text="@string/section_admin_notices"
+                    android:textColor="#4A3F5C"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <!-- Row 5: Put Code | Promote -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardPutCode"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="#FFFFFF"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="2dp"
+                        app:rippleColor="#22581F5F"
+                        app:strokeColor="#E8E3F3"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="18dp">
+
+                            <ImageView
+                                android:id="@+id/imgCode"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:background="@drawable/dashboard_icon_bg"
+                                android:contentDescription="@string/admin_put_code"
+                                android:padding="11dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/notice" />
+
+                            <TextView
+                                android:id="@+id/txtCode"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:gravity="center"
+                                android:text="@string/admin_put_code"
+                                android:textColor="#2C1635"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardPromote"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="#FFFFFF"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="2dp"
+                        app:rippleColor="#22581F5F"
+                        app:strokeColor="#E8E3F3"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="18dp">
+
+                            <ImageView
+                                android:id="@+id/promote"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:background="@drawable/dashboard_icon_bg"
+                                android:contentDescription="@string/admin_promote"
+                                android:padding="11dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/syllabus" />
+
+                            <TextView
+                                android:id="@+id/textView12"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:gravity="center"
+                                android:text="@string/admin_promote"
+                                android:textColor="#2C1635"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+                <!-- Row 6: Post Notice | Delete Notice -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardUploadNotice"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="#FFFFFF"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="2dp"
+                        app:rippleColor="#22581F5F"
+                        app:strokeColor="#E8E3F3"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="18dp">
+
+                            <ImageView
+                                android:id="@+id/notice"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:background="@drawable/dashboard_icon_bg"
+                                android:contentDescription="@string/admin_notice"
+                                android:padding="11dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/notice" />
+
+                            <TextView
+                                android:id="@+id/txtCode2"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:gravity="center"
+                                android:text="@string/admin_notice"
+                                android:textColor="#2C1635"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardDeleteNotice"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="#FFFFFF"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="2dp"
+                        app:rippleColor="#22581F5F"
+                        app:strokeColor="#E8E3F3"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="18dp">
+
+                            <ImageView
+                                android:id="@+id/delNotice"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:background="@drawable/dashboard_icon_bg"
+                                android:contentDescription="@string/admin_delete_notice"
+                                android:padding="11dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/syllabus" />
+
+                            <TextView
+                                android:id="@+id/textVifew12"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:gravity="center"
+                                android:text="@string/admin_delete_notice"
+                                android:textColor="#2C1635"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
